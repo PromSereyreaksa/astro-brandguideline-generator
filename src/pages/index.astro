@@ -1,0 +1,41 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { loadGuide } from "../lib/load-guide";
+import BrandCenterTemplate from "../templates/BrandCenterTemplate.astro";
+import MinimalTemplate from "../templates/MinimalTemplate.astro";
+
+const { guide, IntroContent } = await loadGuide();
+
+function toDataUrl(filePath) {
+  const absolutePath = path.resolve(filePath);
+  const image = fs.readFileSync(absolutePath);
+  const extension = path.extname(absolutePath).slice(1).toLowerCase();
+  const mimeTypes = {
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    webp: "image/webp",
+    svg: "image/svg+xml"
+  };
+  const mimeType = mimeTypes[extension] ?? "application/octet-stream";
+
+  return `data:${mimeType};base64,${image.toString("base64")}`;
+}
+
+const logos = {
+  aurea: "src/assets/Aurea-Logo.png"
+};
+
+const logoPath = logos[guide.brand.logo] ?? guide.brand.logo ?? "";
+const logoSrc = logoPath ? toDataUrl(logoPath) : "";
+
+const templates = {
+  "brand-center": BrandCenterTemplate,
+  minimal: MinimalTemplate
+};
+
+const SelectedTemplate = templates[guide.template] ?? BrandCenterTemplate;
+---
+
+<SelectedTemplate guide={guide} logoSrc={logoSrc} IntroContent={IntroContent} />

@@ -1,0 +1,709 @@
+---
+const { guide, logoSrc, IntroContent } = Astro.props;
+const { brand, theme, sections } = guide;
+
+const palette = [
+  ["--primary", theme.colors.primary],
+  ["--secondary", theme.colors.secondary],
+  ["--accent", theme.colors.accent],
+  ["--background", theme.colors.background],
+  ["--text", "#171717"],
+  ["--muted", "rgba(23, 23, 23, 0.66)"],
+  ["--line", "rgba(23, 23, 23, 0.12)"],
+  ["--display-font", theme.typography.display],
+  ["--body-font", theme.typography.body],
+  ["--max-width", "min(1680px, calc(100vw - 64px))"]
+]
+  .map(([key, value]) => `${key}:${value}`)
+  .join(";");
+---
+
+<html lang="en" style={palette}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content={brand.description || `${brand.name} brand guideline generated with Astro`}
+    />
+    <title>{brand.name} Visual Identity</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--body-font);
+        background: var(--accent);
+        color: var(--text);
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 28px 0 96px;
+      }
+
+      .intro-header {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        align-items: end;
+        padding: 18px 20px 32px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kicker,
+      .meta-label,
+      .contents-label,
+      .section-kicker {
+        font-size: 0.78rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(23, 23, 23, 0.52);
+      }
+
+      .brand-title,
+      .section-title,
+      .color-name,
+      .rule-list-title {
+        font-family: var(--display-font);
+      }
+
+      .brand-title {
+        margin: 10px 0 8px;
+        font-size: clamp(3rem, 7vw, 6rem);
+        line-height: 0.9;
+        letter-spacing: -0.07em;
+        text-transform: uppercase;
+      }
+
+      .brand-subtitle {
+        margin: 0;
+        max-width: 34ch;
+        font-size: 1.25rem;
+        line-height: 1.35;
+      }
+
+      .meta-panel {
+        display: grid;
+        gap: 14px;
+        justify-items: start;
+      }
+
+      .logo-box {
+        width: 160px;
+        padding: 18px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #111111, #1f1f1f);
+      }
+
+      .meta-grid {
+        display: grid;
+        gap: 8px;
+      }
+
+      .meta-row {
+        display: grid;
+        gap: 2px;
+      }
+
+      .contents {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 22px 20px 26px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contents-copy :global(p) {
+        margin: 10px 0 0;
+        max-width: 58ch;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
+      .contents-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+        align-content: start;
+      }
+
+      .contents-link {
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contents-link span {
+        display: block;
+        color: var(--muted);
+      }
+
+      .section {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.7fr);
+        gap: 30px;
+        padding: 34px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-title {
+        margin: 10px 0 0;
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 0.94;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      .section-copy :global(p) {
+        margin: 0 0 14px;
+        max-width: 70ch;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .big-visual {
+        min-height: 390px;
+        margin: 22px 0;
+        border-radius: 32px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .big-visual.logo-dark {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #080808 0%, var(--secondary) 100%);
+      }
+
+      .big-visual.logo-dark img {
+        width: min(42%, 360px);
+      }
+
+      .big-visual.gallery {
+        background:
+          linear-gradient(180deg, rgba(251, 133, 0, 0.08), rgba(251, 133, 0, 0.01)),
+          linear-gradient(180deg, #fffdf8, #f5ede0);
+        border: 1px solid rgba(23, 23, 23, 0.08);
+      }
+
+      .big-visual.color-field {
+        display: grid;
+        align-items: end;
+        min-height: 420px;
+        padding: 28px;
+        border: 1px solid rgba(23, 23, 23, 0.08);
+      }
+
+      .big-visual.color-field.primary {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 35%),
+          var(--primary);
+        color: #111111;
+      }
+
+      .big-visual.color-field.secondary {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 35%),
+          var(--secondary);
+        color: #fffaf2;
+      }
+
+      .big-visual.color-field.accent {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 35%),
+          var(--accent);
+        color: #171717;
+      }
+
+      .field-copy {
+        max-width: 22rem;
+      }
+
+      .field-label {
+        margin-bottom: 10px;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      .field-title {
+        margin: 0 0 8px;
+        font-family: var(--display-font);
+        font-size: clamp(2.2rem, 4vw, 4.2rem);
+        line-height: 0.94;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .field-copy p {
+        margin: 0;
+        line-height: 1.6;
+        opacity: 0.78;
+      }
+
+      .gallery-strip {
+        position: absolute;
+        inset: 24px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 18px;
+      }
+
+      .gallery-photo-large,
+      .gallery-photo-small,
+      .gallery-stack div {
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .gallery-photo-large {
+        background:
+          linear-gradient(145deg, rgba(23, 23, 23, 0.08), transparent 45%),
+          linear-gradient(180deg, #2c2c2c, #101010);
+      }
+
+      .gallery-photo-large::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(251, 133, 0, 0.18), transparent 30%),
+          repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.03),
+            rgba(255, 255, 255, 0.03) 18px,
+            rgba(0, 0, 0, 0.05) 18px,
+            rgba(0, 0, 0, 0.05) 36px
+          );
+      }
+
+      .gallery-photo-large::after {
+        content: "";
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: 30px;
+        height: 10px;
+        background: var(--primary);
+        border-radius: 999px;
+        box-shadow: 0 -26px 0 rgba(255, 251, 244, 0.25), 0 -52px 0 rgba(255, 251, 244, 0.12);
+      }
+
+      .gallery-stack {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .gallery-stack div {
+        background:
+          linear-gradient(180deg, rgba(251, 133, 0, 0.18), transparent 36%),
+          linear-gradient(180deg, #fff7ec, #efe4d2);
+        border: 1px solid rgba(23, 23, 23, 0.08);
+      }
+
+      .gallery-stack div::before {
+        content: "";
+        position: absolute;
+        inset: 18px auto auto 18px;
+        width: calc(100% - 36px);
+        height: 10px;
+        background: var(--primary);
+        border-radius: 999px;
+        box-shadow: 0 28px 0 rgba(31, 31, 31, 0.12), 0 56px 0 rgba(31, 31, 31, 0.08);
+      }
+
+      .split-notes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .rule-list-title {
+        margin: 0 0 10px;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .rule-list ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .rule-list li {
+        margin-bottom: 10px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .color-breakdown {
+        display: grid;
+        gap: 34px;
+      }
+
+      .color-row {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.35fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .color-swatch {
+        min-height: 220px;
+        border-radius: 28px;
+        border: 1px solid rgba(23, 23, 23, 0.08);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      }
+
+      .color-name {
+        margin: 0 0 8px;
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+      }
+
+      .color-usage {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .color-specs {
+        display: grid;
+        gap: 10px;
+      }
+
+      .color-specs div {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+
+      .spec-label {
+        color: rgba(23, 23, 23, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.76rem;
+      }
+
+      .type-samples,
+      .simple-list {
+        display: grid;
+        gap: 18px;
+      }
+
+      .type-sample,
+      .simple-item {
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .type-sample:first-child,
+      .simple-item:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .type-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .type-head span {
+        color: rgba(23, 23, 23, 0.54);
+      }
+
+      .type-preview.display {
+        font-family: var(--display-font);
+        font-size: clamp(2.4rem, 5vw, 4.8rem);
+        line-height: 0.92;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .type-preview.body {
+        font-family: var(--body-font);
+        font-size: 1.18rem;
+        line-height: 1.8;
+      }
+
+      .simple-item-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 8px;
+      }
+
+      .simple-item strong {
+        font-family: var(--display-font);
+        font-size: 1.15rem;
+      }
+
+      .simple-item span {
+        color: rgba(23, 23, 23, 0.48);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .simple-item p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+        max-width: 62ch;
+      }
+
+      .footer {
+        padding: 28px 20px 0;
+        color: rgba(23, 23, 23, 0.54);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 980px) {
+        .intro-header,
+        .contents,
+        .section,
+        .color-row,
+        .split-notes,
+        .gallery-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-strip {
+          grid-template-rows: 1.2fr auto;
+        }
+
+        .gallery-stack {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro-header">
+        <div>
+          <div class="kicker">{brand.name}</div>
+          <h1 class="brand-title">Visual Identity</h1>
+          <p class="brand-subtitle">This is {brand.name}'s brand guidelines and assets.</p>
+        </div>
+
+        <div class="meta-panel">
+          {logoSrc && (
+            <div class="logo-box">
+              <img src={logoSrc} alt={`${brand.name} logo`} />
+            </div>
+          )}
+
+          <div class="meta-grid">
+            <div class="meta-row">
+              <div class="meta-label">Updated</div>
+              <div>{brand.updated || "Current release"}</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-label">Tagline</div>
+              <div>{brand.tagline}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contents">
+        <div class="contents-copy">
+          <div class="contents-label">Contents</div>
+          {IntroContent && <IntroContent />}
+        </div>
+
+        <div class="contents-list">
+          {sections.map((section) => (
+            <a class="contents-link" href={`#${section.id}`}>
+              <strong>{section.title}</strong>
+              <span>{section.eyebrow}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {sections.map((section) => (
+        <section class="section" id={section.id}>
+          <div>
+            <div class="section-kicker">{section.eyebrow}</div>
+            <h2 class="section-title">{section.title}</h2>
+          </div>
+
+          <div class="section-copy">
+            {section.description && <div set:html={section.description} />}
+
+            {section.type === "principles" && (
+              <div class="split-notes">
+                <div class="rule-list">
+                  <div class="rule-list-title">Principles</div>
+                  <ul>
+                    {section.items.map((item) => (
+                      <li><strong>{item.title}:</strong> {item.body}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="big-visual gallery">
+                  <div class="gallery-strip">
+                    <div class="gallery-photo-large"></div>
+                    <div class="gallery-stack">
+                      <div></div>
+                      <div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {section.type === "logo-showcase" && (
+              <>
+                <div class="big-visual logo-dark">
+                  {logoSrc && <img src={logoSrc} alt={`${brand.name} logo on dark`} />}
+                </div>
+                <div class="split-notes">
+                  <div class="rule-list">
+                    <div class="rule-list-title">Do</div>
+                    <ul>
+                      {section.callouts.map((callout) => (
+                        <li>{callout}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="rule-list">
+                    <div class="rule-list-title">Do not</div>
+                    <ul>
+                      <li>Stretch or compress the mark.</li>
+                      <li>Place the logo on low-contrast surfaces.</li>
+                      <li>Add shadows, strokes, or decorative effects.</li>
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
+
+            {section.type === "palette" && (
+              <>
+                <div class="split-notes">
+                  <div class="rule-list">
+                    <div class="rule-list-title">Do not</div>
+                    <ul>
+                      {section.donts.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div class="color-breakdown">
+                  {section.palette.map((swatch) => (
+                    <article class="color-row">
+                      <div class="color-swatch" style={`background:${swatch.value};`} />
+                      <div>
+                        <h3 class="color-name">{swatch.name}</h3>
+                        <p class="color-usage">{swatch.usage}</p>
+                        <div class="color-specs">
+                          <div>
+                            <span class="spec-label">HEX</span>
+                            <span>{swatch.hex || swatch.value}</span>
+                          </div>
+                          <div>
+                            <span class="spec-label">RGB</span>
+                            <span>{swatch.rgb || "Not set"}</span>
+                          </div>
+                          <div>
+                            <span class="spec-label">CMYK</span>
+                            <span>{swatch.cmyk || "Not set"}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {section.type === "typography" && (
+              <div class="type-samples">
+                {section.styles.map((style, index) => (
+                  <article class="type-sample">
+                    <div class="type-head">
+                      <strong>{style.name}</strong>
+                      <span>{style.font}</span>
+                    </div>
+                    <div class={`type-preview ${index === 0 ? "display" : "body"}`}>{style.sample}</div>
+                    <p>{style.usage}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {section.type === "gallery" && (
+              <div class="simple-list">
+                {section.items.map((item) => (
+                  <article class="simple-item">
+                    <div class="simple-item-head">
+                      <strong>{item.title}</strong>
+                      <span>{item.tone || section.eyebrow}</span>
+                    </div>
+                    <p>{item.body}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {section.type === "voice" && (
+              <div class="split-notes">
+                <div class="rule-list">
+                  <div class="rule-list-title">Do</div>
+                  <ul>
+                    {section.dos.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="rule-list">
+                  <div class="rule-list-title">Do not</div>
+                  <ul>
+                    {section.donts.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+
+      <div class="footer">Generated from one Markdown file with Astro.</div>
+    </main>
+  </body>
+</html>
